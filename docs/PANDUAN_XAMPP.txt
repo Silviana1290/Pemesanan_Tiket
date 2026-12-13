@@ -1,0 +1,33 @@
+PANDUAN MENJALANKAN TIKETKERETA DI XAMPP
+=======================================
+
+1. Salin folder tiket_kereta ke C:\xampp\htdocs\.
+2. Jalankan Apache dan MySQL.
+3. Buat database tiket_kereta.
+4. Untuk instalasi baru, impor database/tiket_kereta.sql.
+   Untuk database lama yang sudah memiliki customer_users dan train, backup
+   lebih dahulu lalu impor database/perbaikan_database.sql saja.
+5. Sesuaikan port/kredensial di config.php. Port bawaan proyek adalah 3307;
+   instalasi XAMPP yang menggunakan 3306 harus mengubah DB_PORT menjadi 3306.
+6. Buka http://localhost/tiket_kereta/.
+
+PENGUJIAN FITUR
+- Daftar pelanggan baru, masuk, lalu uji mode gelap/terang.
+- Tambahkan jadwal dari akun admin.
+- Cari perjalanan, pilih kursi, masukkan data penumpang, dan uji kode promo.
+- Lakukan pembayaran dengan dompet dan transfer manual.
+- Verifikasi bukti transfer dari dashboard admin.
+- Periksa tiket, QR, cetak PDF, dompet, profil, dan laporan.
+
+PENYIAPAN KATA SANDI ADMIN
+- database/tiket_kereta.sql membuat satu record admin awal. Lihat alamat email
+  yang tercatat melalui phpMyAdmin > tabel admin.
+- Buat hash kata sandi baru menggunakan terminal pada komputer yang memiliki PHP:
+  php -r "echo password_hash('GANTI_DENGAN_PASSWORD_BARU', PASSWORD_DEFAULT), PHP_EOL;"
+- Salin hasil hash, lalu jalankan query berikut pada database tiket_kereta:
+  UPDATE admin SET password='TEMPEL_HASH_DI_SINI' WHERE email='EMAIL_ADMIN_DI_TABEL';
+- Login melalui halaman Masuk dengan pilihan Admin. Simpan kata sandi baru secara aman.
+
+Keamanan: jangan membuka uploads/payment_proofs secara langsung. Bukti transfer
+hanya dapat dilihat admin yang sudah masuk melalui tautan verifikasi di dashboard.
+Jangan memakai konfigurasi root tanpa password untuk database produksi.

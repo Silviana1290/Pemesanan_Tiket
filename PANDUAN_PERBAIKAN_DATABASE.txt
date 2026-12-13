@@ -1,0 +1,28 @@
+PERBAIKAN DATABASE TIKET KERETA
+================================
+
+PENYEBAB ERROR
+admin.php menggunakan tabel bookings, wallet_transactions, dan promo_codes.
+Jika database lama belum memiliki tabel tersebut, halaman admin akan gagal.
+
+LANGKAH PERBAIKAN
+1. Jalankan XAMPP Control Panel, aktifkan Apache dan MySQL.
+2. Buka http://localhost/phpmyadmin
+3. Pilih database bernama tiket_kereta.
+4. Sebelum mengubah database, lakukan Export untuk mencadangkan data.
+5. Buka tab Import, pilih file database/perbaikan_database.sql dari folder proyek.
+6. Klik Import/Go dan pastikan proses selesai tanpa error.
+7. Periksa tab Structure. Minimal harus ada tabel:
+   admin, customer_users, train, ticket, bookings, booking_passengers,
+   payments, wallet_transactions, dan promo_codes.
+8. Buka http://localhost/tiket_kereta/admin.php lalu masuk sebagai admin.
+
+CATATAN PENTING
+- File migrasi menggunakan CREATE TABLE IF NOT EXISTS dan tidak menghapus data.
+- Jalankan migrasi pada database tiket_kereta yang benar, bukan database lain.
+- Jika muncul error foreign key, pastikan tabel customer_users dan train sudah ada,
+  menggunakan InnoDB, dan kolom id keduanya bertipe INT UNSIGNED.
+- config.php pada proyek ini memakai port MySQL 3307. Jika MySQL XAMPP Anda
+  berjalan pada port 3306, ubah DB_PORT menjadi 3306 di config.php.
+- Untuk instalasi baru yang benar-benar kosong, impor database/tiket_kereta.sql.
+  Untuk database lama yang sudah berisi data, gunakan perbaikan_database.sql.

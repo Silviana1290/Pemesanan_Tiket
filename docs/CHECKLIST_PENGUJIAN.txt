@@ -1,0 +1,41 @@
+CHECKLIST PENGUJIAN MANUAL DI XAMPP
+===================================
+
+Persiapan
+[ ] Backup database lama jika ada data yang harus dipertahankan.
+[ ] Buat database kosong bernama tiket_kereta.
+[ ] Impor hanya tiket_kereta.sql.
+[ ] Sesuaikan DB_PORT dan kredensial database di config.php.
+[ ] Buka http://localhost/tiket_kereta/.
+
+Pelanggan
+[ ] Registrasi dengan email baru.
+[ ] Login dan logout.
+[ ] Uji pembatasan percobaan login gagal.
+[ ] Ubah profil dan password.
+[ ] Cari jadwal berdasarkan asal, tujuan, dan tanggal.
+[ ] Pilih beberapa kursi; pastikan kursi terpakai tidak dapat dipilih.
+[ ] Buat booking dan periksa batas waktu pembayaran.
+[ ] Gunakan kode promo jika tersedia.
+[ ] Ajukan top up; pastikan saldo belum bertambah sebelum disetujui admin.
+[ ] Login admin dan setujui top up.
+[ ] Bayar booking dari saldo dan pastikan saldo berkurang satu kali.
+[ ] Pilih transfer manual, unggah bukti JPG/PNG/PDF, dan uji batas ukuran 5 MB.
+[ ] Login admin, buka bukti transfer, lalu setujui dan pastikan booking menjadi PAID.
+[ ] Uji penolakan bukti transfer dan pastikan pelanggan dapat mengirim ulang.
+[ ] Buka e-tiket, periksa QR/fallback kode booking, lalu cetak ke PDF.
+
+Admin
+[ ] Login awal lalu segera ganti password.
+[ ] Tambah dan edit jadwal yang belum memiliki pemesanan.
+[ ] Pastikan jadwal dengan pemesanan terlindungi dari perubahan/penghapusan yang tidak sesuai.
+[ ] Setujui/tolak top up.
+[ ] Buat kode promo.
+[ ] Buka data pelanggan dan laporan.
+[ ] Ekspor laporan CSV.
+
+Batas verifikasi paket
+- Pemeriksaan sintaks PHP dilakukan dengan php -l.
+- Runtime pembuatan paket tidak menyediakan MySQL/MariaDB aktif untuk uji transaksi end-to-end.
+- QR dibuat melalui pustaka CDN (perlu internet); fallback kode booking muncul jika CDN tidak tersedia.
+- QR belum memiliki endpoint verifikasi tiket publik dan payment gateway otomatis belum diimplementasikan.

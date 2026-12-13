@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Invoice Form</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  margin: 20px;
+}
+
+.invoice-section {
+  border: 1px solid #ccc;
+  padding: 20px;
+  width: 45%;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.table-container {
+  margin-top: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+}
+
+.table th {
+  background-color: #f2f2f2;
+}
+
+.button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+.error-message {
+  color: red;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="invoice-section">
+    <h2>Your details</h2>
+    <form id="invoice-form">
+      <label for="from" class="form-label">FROM</label>
+      <input type="text" id="from" class="form-input" placeholder="Web Designer" required>
+
+      <label for=" to" class="form-label">TO</label>
+      <input type="text" id="to" class="form-input" placeholder="Client Name" required>
+
+      <label for="amount" class="form-label">AMOUNT</label>
+      <input type="number" id="amount" class="form-input" placeholder="Enter amount" required>
+
+      <button type="submit" class="button">Send</button>
+      <div id="error-message" class="error-message"></div>
+    </form>
+  </div>
+  <div class="invoice-section">
+    <h2>Invoice Preview</h2>
+    <div id="invoice-preview"></div>
+  </div>
+</div>
+
+<script>
+document.getElementById('invoice-form').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const from = document.getElementById('from').value.trim();
+  const to = document.getElementById('to').value.trim();
+  const amount = document.getElementById('amount').value.trim();
+  const errorMessage = document.getElementById('error-message');
+
+  errorMessage.textContent = ''; // Clear previous error messages
+
+  if (!from || !to || !amount || isNaN(amount) || amount <= 0) {
+    errorMessage.textContent = 'Please fill in all fields correctly.';
+    return;
+  }
+
+  // If valid, display the invoice
+  const invoicePreview = `
+    <h3>Invoice</h3>
+    <p><strong>From:</strong> ${from}</p>
+    <p><strong>To:</strong> ${to}</p>
+    <p><strong>Amount:</strong> $${parseFloat(amount).toFixed(2)}</p>
+  `;
+  document.getElementById('invoice-preview').innerHTML = invoicePreview;
+});
+</script>
+</body>
+</html>

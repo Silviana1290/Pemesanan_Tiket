@@ -1,0 +1,155 @@
+.menubar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 85%;
+    height: 60px;
+    background-color: #0072CE;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 130px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.menubar .logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menubar .menu {
+    list-style: none;
+    margin-left: 10px;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.menubar .menu li {
+    display: inline;
+}
+
+.menubar .menu a {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.menubar .menu a:hover {
+    color: #FFD700; /* Warna emas saat hover */
+}
+
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #0072CE;
+    overflow-x: hidden;
+    transition: 0.5s; /* Transisi untuk pembukaan/penutupan */
+    padding-top: 20px;
+    color: white;
+    z-index: 1000; /* Sidebar berada di atas elemen lain */
+}
+
+
+.vertical-menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 80px;
+    background-color: #0072CE; /* Warna biru */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    writing-mode: vertical-rl; /* Teks vertikal */
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+    padding: 10px 0;
+    border-right: 3px solid #0056A1; /* Garis pembatas */
+}
+
+.vertical-menu p {
+    margin: 0;
+    transform: rotate(180deg); /* Rotasi teks */
+    transition: color 0.3s ease; /* Transisi warna teks */
+}
+
+/* Efek Hover pada Teks */
+.vertical-menu:hover p {
+    color: #FFD700; /* Warna teks berubah menjadi kuning */
+}
+
+/* Sembunyikan Tulisan */
+.vertical-menu.hidden {
+    display: none; /* Sembunyikan tulisan */
+}
+
+/* Sidebar */
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #0072CE;
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 20px;
+    color: white;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    border-bottom: 1px solid white;
+}
+
+.sidebar-header h2 {
+    margin: 0;
+}
+
+.sidebar-header .closebtn {
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    padding: 15px 20px;
+    border-bottom: 1px solid white;
+}
+
+.sidebar-menu li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    display: block;
+}
+
+.sidebar-menu li a:hover {
+    background-color: #0056A1;
+}
+.main-content {
+    margin-left: 90px;
+    transition: margin-left 0.5s;
+    padding: 20px;
+}

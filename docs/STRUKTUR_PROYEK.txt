@@ -1,0 +1,26 @@
+STRUKTUR PROYEK TIKETKERETA
+===========================
+
+- *.php                     Halaman aplikasi dan endpoint utama.
+- config.php                Konfigurasi database, session, dan koneksi.
+- helpers.php               Helper autentikasi, CSRF, komponen SVG, dan layout.
+- assets/css/app.css        Design system navy–emas, layout, dan responsivitas.
+- assets/js/app.js          Interaksi pencarian, kursi, promo, pembayaran, tema.
+- assets/images/            Aset gambar yang masih disertakan dari proyek awal.
+- database/tiket_kereta.sql Skema penuh untuk instalasi database baru.
+- database/perbaikan_database.sql
+                            Migrasi tabel fitur untuk database lama yang sudah
+                            memiliki customer_users dan train.
+- docs/                     Panduan XAMPP, struktur, dan checklist pengujian.
+- uploads/payment_proofs/   Penyimpanan bukti transfer; akses langsung diblokir.
+- legacy_archive/           Berkas percobaan/demo lama, tidak dipakai aplikasi.
+
+ALUR DATA UTAMA
+admin / customer_users -> train -> bookings -> booking_passengers
+                                      |
+                                      +-> payments
+customer_users -> wallet_transactions
+promo_codes -> bookings (kode promo yang digunakan)
+
+Tabel ticket lama tetap disertakan untuk kompatibilitas data lama dan
+pemeriksaan kursi yang pernah dipesan melalui mekanisme sebelumnya.
